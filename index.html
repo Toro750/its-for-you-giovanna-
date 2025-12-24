@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Giovanna</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --soft-pink: #ffd1dc;
+            --deep-blue: #1a1a2e;
+        }
+
+        body {
+            margin: 0;
+            background: var(--deep-blue);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        header {
+            padding: 50px 20px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 { color: var(--gold); font-size: 2.5rem; margin-bottom: 10px; }
+        p.subtitle { font-style: italic; opacity: 0.8; }
+
+        /* Slideshow Container */
+        .slideshow-wrapper {
+            margin: 40px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .slide-track {
+            display: inline-block;
+            animation: scroll 20s linear infinite;
+        }
+
+        .slide-track-reverse {
+            display: inline-block;
+            animation: scroll-reverse 25s linear infinite;
+        }
+
+        .card {
+            display: inline-block;
+            width: 250px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 10px;
+            padding: 20px;
+            border-radius: 15px;
+            white-space: normal;
+            vertical-align: middle;
+            border: 1px solid var(--gold);
+        }
+
+        /* Flower Section */
+        .gift-section {
+            padding: 100px 20px;
+            cursor: pointer;
+        }
+
+        .flower {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            transition: transform 0.5s;
+        }
+
+        .petal {
+            position: absolute;
+            background: #ff4d6d;
+            width: 40px;
+            height: 70px;
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            left: 30px;
+            transform-origin: bottom center;
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .flower.bloom .petal { opacity: 1; }
+        
+        /* Petal Rotations */
+        .flower.bloom .p1 { transform: rotate(0deg) translateY(-20px); }
+        .flower.bloom .p2 { transform: rotate(72deg) translateY(-20px); }
+        .flower.bloom .p3 { transform: rotate(144deg) translateY(-20px); }
+        .flower.bloom .p4 { transform: rotate(216deg) translateY(-20px); }
+        .flower.bloom .p5 { transform: rotate(288deg) translateY(-20px); }
+
+        .center {
+            width: 30px;
+            height: 30px;
+            background: #ffb703;
+            border-radius: 50%;
+            position: absolute;
+            top: 40px;
+            left: 35px;
+            z-index: 10;
+        }
+
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes scroll-reverse { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .hidden-msg { margin-top: 20px; opacity: 0; transition: 2s; color: var(--gold); font-weight: bold;}
+        .flower.bloom + .hidden-msg { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Merry Christmas, Giovanna</h1>
+        <p class="subtitle">Eres más fuerte de lo que crees y más especial de lo que imaginas.</p>
+    </header>
+
+    <div class="slideshow-wrapper">
+        <div class="slide-track">
+            <div class="card">Your hard work doesn't go unnoticed.</div>
+            <div class="card">You are the heart of your home.</div>
+            <div class="card">Even on tired days, you shine.</div>
+            <div class="card">Eres una mujer increíble.</div>
+            <div class="card">Your hard work doesn't go unnoticed.</div>
+            <div class="card">You are the heart of your home.</div>
+        </div>
+    </div>
+
+    <div class="slideshow-wrapper">
+        <div class="slide-track-reverse">
+            <div class="card">Don't forget to take care of YOU.</div>
+            <div class="card">You deserve the world, Giovanna.</div>
+            <div class="card">Tu luz es única.</div>
+            <div class="card">Proud of everything you handle.</div>
+            <div class="card">Don't forget to take care of YOU.</div>
+            <div class="card">You deserve the world, Giovanna.</div>
+        </div>
+    </div>
+
+    <div class="gift-section" onclick="bloomFlower()">
+        <p>Tap to open your Christmas gift...</p>
+        <div class="flower" id="flower">
+            <div class="petal p1"></div>
+            <div class="petal p2"></div>
+            <div class="petal p3"></div>
+            <div class="petal p4"></div>
+            <div class="petal p5"></div>
+            <div class="center"></div>
+        </div>
+        <div class="hidden-msg" id="msg">
+            May this flower remind you that you are blooming, even under pressure. <br>
+            ¡Feliz Navidad!
+        </div>
+    </div>
+
+    <script>
+        function bloomFlower() {
+            document.getElementById('flower').classList.add('bloom');
+        }
+    </script>
+</body>
+</html>
